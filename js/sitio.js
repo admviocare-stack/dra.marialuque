@@ -191,37 +191,57 @@
     viewport.addEventListener('focusin', pause);
     viewport.addEventListener('focusout', (e) => { if (!viewport.contains(e.relatedTarget)) { paused = false; last = 0; resume(); } });
 
-    // Arrastrar para mover
+    // Arrastrar para mover (umbral para no interferir con scroll vertical)
     viewport.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('[data-reel-audio]')) return; // el botón maneja su click
-      drag.active = true;
+      if (e.target.closest('[data-reel-audio]')) return;
+      if (e.button !== 0) return;
+      drag.pending = true;
+      drag.active = false;
       drag.moved = false;
       drag.startX = e.clientX;
+      drag.startY = e.clientY;
       drag.startOffset = offset;
       drag.pointerId = e.pointerId;
-      paused = true;
-      viewport.classList.add('is-dragging');
-      viewport.setPointerCapture && viewport.setPointerCapture(e.pointerId);
     });
     viewport.addEventListener('pointermove', (e) => {
-      if (!drag.active) return;
+      if (!drag.pending && !drag.active) return;
       const dx = e.clientX - drag.startX;
-      if (Math.abs(dx) > 6) drag.moved = true;
+      const dy = e.clientY - drag.startY;
+      if (drag.pending && !drag.active) {
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+          drag.pending = false;
+          return;
+        }
+        if (Math.abs(dx) > 8) {
+          drag.active = true;
+          drag.pending = false;
+          drag.moved = true;
+          paused = true;
+          viewport.classList.add('is-dragging');
+          if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+        } else {
+          return;
+        }
+      }
+      if (!drag.active) return;
       offset = drag.startOffset + dx;
       normalize();
       apply();
     });
     const endDrag = () => {
-      if (!drag.active) return;
+      if (!drag.active && !drag.pending) return;
+      const wasActive = drag.active;
       drag.active = false;
+      drag.pending = false;
       viewport.classList.remove('is-dragging');
-      // pequeño delay para que el click no dispare audio tras arrastre
-      setTimeout(() => { drag.moved = false; }, 0);
-      resume();
+      if (wasActive) {
+        setTimeout(() => { drag.moved = false; }, 0);
+        resume();
+      }
     };
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
-    viewport.addEventListener('pointerleave', (e) => { if (drag.active && e.pressure === 0) endDrag(); });
+    viewport.addEventListener('pointerleave', (e) => { if ((drag.active || drag.pending) && e.pressure === 0) endDrag(); });
 
     // Evitar selección/drag nativo de imagen/video
     viewport.addEventListener('dragstart', (e) => e.preventDefault());
