@@ -26,7 +26,10 @@
     e.preventDefault();
     // Ir al contenido real de la sección (título), no al borde con padding.
     let target = el;
-    if (id !== '#inicio') {
+    if (id === '#nosotros') {
+      // Mostrar desde la foto/tarjeta, no desde el titulo.
+      target = el;
+    } else if (id !== '#inicio') {
       target = el.querySelector('.section__head, .why__copy, h1, h2') || el;
     }
     const headerH = d.querySelector('[data-nav]')?.closest('header')?.getBoundingClientRect().height || 80;

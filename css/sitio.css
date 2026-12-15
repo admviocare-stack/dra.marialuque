@@ -326,6 +326,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .topbar__right{gap:8px;flex:0 0 auto}
   .topbar__right > .btn{display:none}
 
+  /* Anclas: compensar header fijo */
+  #inicio,#servicios,#nosotros,#contacto{scroll-margin-top:85px}
+  body{padding-bottom:90px}
+
   /* Hero: foto arriba, ancho completo */
   .hero{padding:8px 0 6px}
   .hero__grid{gap:14px}
