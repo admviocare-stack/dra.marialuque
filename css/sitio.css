@@ -317,8 +317,47 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .mobile-cta{display:none}
 }
 @media(max-width:699px){
-  .hero__metrics,.why__metrics{grid-template-columns:1fr;gap:14px}
+  /* Header */
+  .topbar__inner{min-height:72px;gap:10px}
+  .brand{gap:10px;min-width:0;overflow:hidden}
+  .brand__mark{height:32px;flex:0 0 auto}
+  .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;font-size:.92rem}
+  .brand__name small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar__right{gap:8px;flex:0 0 auto}
+  .topbar__right > .btn{display:none}
+
+  /* Hero: foto arriba, ancho completo */
+  .hero{padding:10px 0 8px}
+  .hero__grid{gap:18px}
+  .hero__center{order:-1}
+  .hero__left{order:0}
+  .hero__right{order:1}
+  .hero__portrait{min-height:auto;border-radius:24px;padding-top:0;overflow:visible;background:linear-gradient(180deg,#F7F9FB 0%,#EEF3F6 100%)}
+  .hero__photo{width:100%;height:auto;max-width:100%;display:block}
+  .hero__namecard{left:12px;right:12px;bottom:12px;max-width:calc(100% - 24px);padding:12px 14px}
+  .hero__namecard strong,.hero__namecard span{white-space:normal}
   .hero__tag{display:none}
+
+  /* Stats en 3 columnas iguales */
+  .hero__metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:none;padding-top:18px}
+  .hero__metrics .metric b{font-size:1.5rem;margin-bottom:6px}
+  .hero__metrics .metric span{font-size:.72rem;line-height:1.45}
+  .why__metrics{grid-template-columns:1fr;gap:14px}
+
+  /* Espaciado vertical uniforme */
+  .section{padding:24px 0}
+  .statement{padding:24px 0}
+  .section__head{margin-bottom:22px}
+  .contact{gap:20px}
+
+  /* Tarjeta Diagnóstico preciso */
+  .softcard h3{font-size:1.7rem}
+  .softcard{margin-left:0;padding:20px}
+  .trustrow,.smallphoto{margin-left:0}
+
+  /* Equipo Vio Care en móvil */
+  .smallphoto__label{display:none}
+
   .crow{grid-template-columns:1fr;gap:6px}
   .contact__overlay{flex-direction:column;align-items:flex-start}
 }
