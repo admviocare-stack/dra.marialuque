@@ -327,13 +327,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .topbar__right > .btn{display:none}
 
   /* Hero: foto arriba, ancho completo */
-  .hero{padding:10px 0 8px}
-  .hero__grid{gap:18px}
+  .hero{padding:8px 0 6px}
+  .hero__grid{gap:14px}
   .hero__center{order:-1}
   .hero__left{order:0}
   .hero__right{order:1}
-  .hero__portrait{min-height:auto;border-radius:24px;padding-top:0;overflow:visible;background:linear-gradient(180deg,#F7F9FB 0%,#EEF3F6 100%)}
-  .hero__photo{width:100%;height:auto;max-width:100%;display:block}
+  .hero__portrait{min-height:auto;border-radius:24px;padding-top:0;overflow:hidden;background:linear-gradient(180deg,#F7F9FB 0%,#EEF3F6 100%)}
+  .hero__photo{width:100%;height:auto;max-height:44vh;object-fit:cover;object-position:center 16%;display:block}
   .hero__namecard{left:12px;right:12px;bottom:12px;max-width:calc(100% - 24px);padding:12px 14px}
   .hero__namecard strong,.hero__namecard span{white-space:normal}
   .hero__tag{display:none}
